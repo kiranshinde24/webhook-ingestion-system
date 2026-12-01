@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: webhook-ingestion
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/webhook_ingestion?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:webhook_app}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration
+
+app:
+  storage:
+    provider: ${STORAGE_PROVIDER:local}
+
+local-storage:
+  directory: ${LOCAL_STORAGE_DIRECTORY:payloads}
+
+worker:
+  id: ${WORKER_ID:local-worker}
+  poll-interval-ms: ${WORKER_POLL_INTERVAL_MS:5000}
+  lease-duration-ms: ${WORKER_LEASE_DURATION_MS:30000}
+  retry-delay-ms: ${WORKER_RETRY_DELAY_MS:1000}
+  max-attempts: ${WORKER_MAX_ATTEMPTS:3}
+
+r2:
+  endpoint: ${R2_ENDPOINT}
+  region: ${R2_REGION:auto}
+  access-key-id: ${R2_ACCESS_KEY_ID}
+  secret-access-key: ${R2_SECRET_ACCESS_KEY}
+  bucket: ${R2_BUCKET}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}

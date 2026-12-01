@@ -1,0 +1,19 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+# Local webhook payloads
+payloads/
+
+# Environment files
+.env.*
+!.env.example
+
+# Credentials and certificates
+*.pem
+*.key
+*.p12
+*.jks
+application-local.yml
