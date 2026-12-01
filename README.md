@@ -6,7 +6,7 @@ Minimal Java 21 / Spring Boot / Maven baseline for the webhook ingestion system.
 
 - JDK 21
 - Maven 3.9+
-- MySQL Community Server 8.4 or later installed directly on Windows
+- MySQL Community Server 8.0 or later installed directly on Windows
 
 ## Configure MySQL on Windows
 
